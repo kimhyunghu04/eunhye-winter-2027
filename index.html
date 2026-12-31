@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 은혜부 동계수련회 가이드</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --green-50: #f7fee7;
+    --green-100: #ecfccb;
+    --green-200: #d9f99d;
+    --green-300: #bef264;
+    --green-500: #84cc16;
+    --green-600: #65a30d;
+    --green-800: #3f6212;
+    --blue-100: #e0f2fe;
+    --blue-700: #0369a1;
+    --blue-200: #bae6fd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #e8f3ec 0%, #f1f5f9 30%, #f8fafc 100%);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #3f6212 0%, #65a30d 65%, #84cc16 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 26px 22px;
+    box-shadow: 0 10px 25px rgba(63, 98, 18, 0.18);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    font-size: 14px;
+    opacity: 0.92;
+    margin-top: 6px;
+  }
+  .motto-box {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.26);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .motto-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--green-100);
+    margin-bottom: 4px;
+  }
+  .motto-text {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .chant-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 13px;
+  }
+  .chant-chip {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  /* Nav */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-tab {
+    flex: 1;
+    min-width: fit-content;
+    text-align: center;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--green-100);
+    color: var(--green-800);
+    border-color: var(--green-300);
+  }
+
+  /* Section Card */
+  .section {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: -8px;
+    margin-bottom: 14px;
+  }
+
+  /* Search */
+  .search-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid var(--green-300);
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--green-600);
+    box-shadow: 0 0 0 3px var(--green-100);
+  }
+  .btn-reset {
+    padding: 0 14px;
+    background: #f1f5f9;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    padding: 5px 10px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--green-600);
+    color: #fff;
+    border-color: var(--green-600);
+  }
+  .my-result {
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    border-radius: 14px;
+    padding: 14px;
+    display: none;
+  }
+  .my-result.show { display: block; }
+  .my-summary {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-800);
+    margin-bottom: 8px;
+  }
+  .my-item {
+    background: #fff;
+    border: 1px solid var(--green-200);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  /* Badges */
+  .badge-green {
+    display: inline-block;
+    background: var(--green-100);
+    color: var(--green-800);
+    border: 1px solid var(--green-300);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-blue {
+    display: inline-block;
+    background: var(--blue-100);
+    color: var(--blue-700);
+    border: 1px solid var(--blue-200);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .leader-tag {
+    display: inline-block;
+    background: var(--green-500);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  /* Schedule */
+  .day-filter {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .day-btn {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .day-btn.active {
+    background: var(--green-600);
+    color: #fff;
+    border-color: var(--green-600);
+  }
+  .day-group { margin-bottom: 16px; }
+  .day-group:last-child { margin-bottom: 0; }
+  .day-heading {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--green-800);
+    padding: 6px 10px;
+    background: var(--green-100);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .sched-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .sched-item:last-child { border-bottom: none; }
+  .sched-time {
+    width: 92px;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .sched-main { flex: 1; font-weight: 700; }
+  .sched-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* Roster */
+  .roster-card {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+  .roster-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .roster-title { font-size: 14.5px; font-weight: 800; }
+  .roster-count { font-size: 13px; font-weight: 800; color: var(--green-800); }
+  .roster-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    align-items: center;
+  }
+  .roster-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+
+  /* Stats table */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--green-50);
+    border: 1px solid var(--green-200);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: var(--green-800); }
+  .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 18px; height: 18px; accent-color: var(--green-600); }
+  .check-item.done span { text-decoration: line-through; color: #94a3b8; }
+
+  .notice-box {
+    background: var(--green-50);
+    border-left: 4px solid var(--green-600);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text);
+    margin-top: 10px;
+  }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-badge">수원교회 은혜부 · 2027</div>
+    <h1>2027 동계수련회 가이드</h1>
+    <div class="hero-sub">12.31(목) – 1.2(토) · 공주 갈릴리수양관</div>
+    <div class="motto-box">
+      <div class="motto-label">은혜부 푯대말씀</div>
+      <div class="motto-text">“우리가 다 그의 충만한데서 받으니 은혜 위에 은혜러라” (요 1:16)</div>
+      <div class="chant-row">
+        <span class="chant-chip">선창: 은혜부 은혜받을 준비됐나요?</span>
+        <span class="chant-chip">합창: 으녜~!</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-tabs">
+    <a class="nav-tab active" href="#search">내 일정 찾기</a>
+    <a class="nav-tab" href="#schedule">전체 일정</a>
+    <a class="nav-tab" href="#roster">배식 편성</a>
+    <a class="nav-tab" href="#checklist">유의·준비물</a>
+  </nav>
+
+  <!-- 1. 내 일정 빠르게 찾기 -->
+  <section id="search" class="section">
+    <div class="section-title">내 일정 빠르게 찾기</div>
+    <div class="search-box">
+      <input id="searchInput" class="search-input" type="text" placeholder="이름을 입력하거나 아래 버튼을 눌러주세요">
+      <button class="btn-reset" onclick="resetSearch()">초기화</button>
+    </div>
+    <div id="memberChips" class="chips"></div>
+    <div id="myResult" class="my-result"></div>
+  </section>
+
+  <!-- 2. 전체 일정표 -->
+  <section id="schedule" class="section">
+    <div class="section-title">전체 일정표</div>
+    <div class="section-desc">말씀·봉사 시간이 겹치는 경우 현장 안내에 따라 주세요. (숙소: 형제 은혜관 / 자매 사랑관)</div>
+    <div class="day-filter">
+      <button class="day-btn active" onclick="filterDay('all', this)">전체</button>
+      <button class="day-btn" onclick="filterDay('d1', this)">1일차 (12/31)</button>
+      <button class="day-btn" onclick="filterDay('d2', this)">2일차 (1/1)</button>
+      <button class="day-btn" onclick="filterDay('d3', this)">3일차 (1/2)</button>
+    </div>
+
+    <div class="day-group" data-day="d1">
+      <div class="day-heading">1일차 · 12.31 (목)</div>
+      <div class="sched-item"><div class="sched-time">14:00~15:30</div><div class="sched-main">본대 출발 (버스 2대)</div></div>
+      <div class="sched-item"><div class="sched-time">15:30~16:00</div><div class="sched-main">짐 정리<div class="sched-sub">형제: 은혜관 / 자매: 사랑관</div></div></div>
+      <div class="sched-item"><div class="sched-time">16:00~21:00</div><div class="sched-main">식사 봉사1 (저녁)<div class="sched-sub">교육 16:00 · 봉사자식사 16:30 · 배식 17:40~20:30 · 비닐 20:30</div></div><span class="badge-green">믿음관 식당3 · 8명</span></div>
+      <div class="sched-item"><div class="sched-time">19:20~22:00</div><div class="sched-main">말씀1 (이요한P)</div></div>
+      <div class="sched-item"><div class="sched-time">22:00~24:00</div><div class="sched-main">교회별 교제 (리허설1 / 부서별 교제)</div><span class="badge-blue">청년/대학 분리</span></div>
+    </div>
+
+    <div class="day-group" data-day="d2">
+      <div class="day-heading">2일차 · 1.1 (금)</div>
+      <div class="sched-item"><div class="sched-time">06:00~09:00</div><div class="sched-main">식사 봉사2 (아침·간편식)<div class="sched-sub">봉사자식사 06:00 · 배식 07:00~08:30 · 비닐 08:30</div></div><span class="badge-green">소망관 3-1 · 6명</span></div>
+      <div class="sched-item"><div class="sched-time">08:30~11:00</div><div class="sched-main">말씀2<div class="sched-sub">성도의 아름다움 (서도석P) · 버가모 교회를 통한 교훈 (양용철P)</div></div></div>
+      <div class="sched-item"><div class="sched-time">10:30~14:00</div><div class="sched-main">식사 봉사3 (점심)<div class="sched-sub">봉사자식사 10:30 · 배식 11:40~13:30 · 비닐 13:30</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;"><span class="badge-green">믿음관 식당5 · 15명</span><span class="badge-green">베데스다 · 7명</span></div></div>
+      <div class="sched-item"><div class="sched-time">11:00~12:00</div><div class="sched-main">목사 안수식</div></div>
+      <div class="sched-item"><div class="sched-time">14:00~16:00</div><div class="sched-main">테마설교</div></div>
+      <div class="sched-item"><div class="sched-time">16:00~16:40</div><div class="sched-main">리허설2</div><span class="badge-blue">믿음관 대강당</span></div>
+      <div class="sched-item"><div class="sched-time">16:40~19:30</div><div class="sched-main">식사 봉사4 (저녁)<div class="sched-sub">봉사자식사 16:40 · 배식 17:40~19:30</div></div><span class="badge-green">믿음관 식당1 · 8명</span></div>
+      <div class="sched-item"><div class="sched-time">19:30~22:00</div><div class="sched-main">말씀3<div class="sched-sub">종말과 헌신 (홍정현P) · 라오디게아 교회를 통한 교훈 (최호영P)</div></div></div>
+      <div class="sched-item"><div class="sched-time">22:00~23:00</div><div class="sched-main">전체교제 (찬양 · 연극 서울강북ch)</div><span class="badge-blue">찬양 수원ch</span></div>
+      <div class="sched-item"><div class="sched-time">23:00~24:30</div><div class="sched-main">조별교제</div></div>
+    </div>
+
+    <div class="day-group" data-day="d3">
+      <div class="day-heading">3일차 · 1.2 (토)</div>
+      <div class="sched-item"><div class="sched-time">06:00~08:30</div><div class="sched-main">식사 봉사5 (아침·국밥)<div class="sched-sub">봉사자식사 06:00 · 배식 07:00~08:30</div></div><span class="badge-green">소망관 식당1 · 6명</span></div>
+      <div class="sched-item"><div class="sched-time">08:30~11:00</div><div class="sched-main">말씀4<div class="sched-sub">신앙과 체험 (신용철P) · 빌라델비아 교회를 통한 교훈 (배현기P)</div></div></div>
+      <div class="sched-item"><div class="sched-time">10:30~12:20</div><div class="sched-main">식사 봉사6 (점심·간편식 빵 11:00~12:20)</div><span class="badge-green">믿음관 3-3 · 4명</span></div>
+      <div class="sched-item"><div class="sched-time">11:00~12:00</div><div class="sched-main">성찬식</div></div>
+      <div class="sched-item"><div class="sched-time">11:00~13:30</div><div class="sched-main">(후발대) 배식 START</div></div>
+    </div>
+  </section>
+
+  <!-- 3. 배식봉사 편성 -->
+  <section id="roster" class="section">
+    <div class="section-title">
+      <span>은혜부 배식 봉사 편성</span>
+      <span class="leader-tag">조장 강조</span>
+    </div>
+    <div class="day-filter">
+      <button class="day-btn active" id="tabTime" onclick="switchRosterView('time')">시간별 편성</button>
+      <button class="day-btn" id="tabStats" onclick="switchRosterView('stats')">개인별 횟수 · 조장</button>
+    </div>
+
+    <div id="rosterTimeView"></div>
+    <div id="rosterStatsView" style="display:none;">
+      <div class="stats-grid" id="statsSummary"></div>
+      <table>
+        <thead>
+          <tr><th>성명</th><th>횟수</th><th>조장</th><th>배정 타임</th></tr>
+        </thead>
+        <tbody id="statsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 유의사항 & 준비물 -->
+  <section id="checklist" class="section">
+    <div class="section-title">유의사항 · 준비물 체크리스트</div>
+    <div class="notice-box">
+      <strong>배식봉사자 유의사항</strong><br>
+      앞치마·위생마스크·위생캡·위생장갑·팔토시를 착용하고 봉사 시간에 늦지 않도록 해 주세요.<br>
+      <strong>비닐 씌우기 (전원 공동봉사):</strong> 12/31 20:30 · 1/1 08:30 · 1/1 13:30
+    </div>
+    <div style="margin-top:12px;" id="checklistContainer"></div>
+    <div style="font-size:12px; color:#64748b; margin-top:8px;">체크한 준비물은 이 기기(브라우저)에만 자동 저장됩니다.</div>
+  </section>
+
+  <footer>
+    수원교회 은혜부 · 함께 말씀으로 은혜받고 기쁨으로 봉사해요.
+  </footer>
+</div>
+
+<script>
+const ROSTER = [
+  {
+    id: 'r1', day: '1일차 (12.31 목)', meal: '저녁 16:00~', place: '믿음관 식당3', count: 8,
+    leader: '김형후',
+    members: ['김형후', '오동인', '윤준호', '조현서', '김채은', '반예선', '서아현', '김서연'],
+    note: '역할: 조장(김형후) / 국(1) / 밥(1) / 반찬(4) / 계수(1)'
+  },
+  {
+    id: 'r2', day: '2일차 (1.1 금)', meal: '아침 06:00~ (간편식)', place: '소망관 3-1', count: 6,
+    leader: '김진서',
+    members: ['김진서', '김형후', '최상빈', '김수완', '김채은', '반예선'],
+    note: '역할: 조장(김진서)'
+  },
+  {
+    id: 'r3', day: '2일차 (1.1 금)', meal: '점심 10:30~', place: '믿음관 식당5', count: 15,
+    leader: '김형후',
+    members: ['김형후', '윤준호', '김승엽', '남귀중', '정도현', '윤재근', '오동인', '반예선', '성민하', '김서연', '이은주', '채수진', '최재련', '정은성', '이하은'],
+    note: '역할: 조장(김형후) / 국(2) / 밥(2) / 반찬(8) / 계수(1) / 식기 및 완성품 조달(1)'
+  },
+  {
+    id: 'r4', day: '2일차 (1.1 금)', meal: '점심 10:30~', place: '베데스다', count: 7,
+    leader: '김진서',
+    members: ['김진서', '신제하', '김수완', '조현서', '김채은', '서아현', '김주언'],
+    note: '역할: 조장(김진서) / 국(1) / 밥(1) / 반찬(4) / 계수(1) · 7명일 경우 조장이 식기 전달하며 계수'
+  },
+  {
+    id: 'r5', day: '2일차 (1.1 금)', meal: '저녁 16:40~', place: '믿음관 식당1', count: 8,
+    leader: '김형후',
+    members: ['김형후', '남귀중', '오동인', '김채은', '서아현', '김주언', '채수진', '이하은'],
+    note: '역할: 조장(김형후) / 국(1) / 밥(1) / 반찬(4) / 계수(1)'
+  },
+  {
+    id: 'r6', day: '3일차 (1.2 토)', meal: '아침 06:00~ (국밥)', place: '소망관 식당1', count: 6,
+    leader: '김진서',
+    members: ['김진서', '윤준호', '신제하', '김형후', '정도현', '최상빈'],
+    note: '역할: 조장(김진서) / 국(1) / 밥(1) / 반찬(1) / 계수(1) + 1명 유동적'
+  },
+  {
+    id: 'r7', day: '3일차 (1.2 토)', meal: '점심 11:00~ (간편식)', place: '믿음관 3-3', count: 4,
+    leader: null,
+    members: ['남귀중', '김수완', '반예선', '김서연'],
+    note: '배정된 네 분은 봉사 가능 여부를 꼭 알려 주세요.'
+  }
+];
+
+// Build unique member stats
+const memberMap = {};
+ROSTER.forEach(r => {
+  r.members.forEach(name => {
+    if (!memberMap[name]) memberMap[name] = { name, count: 0, leaderCount: 0, items: [] };
+    memberMap[name].count += 1;
+    const isLeader = r.leader === name;
+    if (isLeader) memberMap[name].leaderCount += 1;
+    memberMap[name].items.push({ ...r, isLeader });
+  });
+});
+const allMembers = Object.values(memberMap).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ko'));
+
+// Render chips
+const chipsEl = document.getElementById('memberChips');
+allMembers.forEach(m => {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.textContent = m.name;
+  btn.onclick = () => selectMember(m.name);
+  chipsEl.appendChild(btn);
+});
+
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  if (!q) { resetSearch(); return; }
+  const found = allMembers.find(m => m.name === q) || allMembers.find(m => m.name.includes(q));
+  if (found) showMemberResult(found.name);
+  else {
+    const res = document.getElementById('myResult');
+    res.className = 'my-result show';
+    res.innerHTML = `<div class="my-summary">'${q}'에 해당하는 배식봉사 배정이 없습니다.</div>`;
+  }
+});
+
+function selectMember(name) {
+  searchInput.value = name;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.textContent === name));
+  showMemberResult(name);
+}
+
+function showMemberResult(name) {
+  const m = memberMap[name];
+  const res = document.getElementById('myResult');
+  res.className = 'my-result show';
+  const leaderTxt = m.leaderCount > 0 ? ` · 조장 ${m.leaderCount}회` : '';
+  let html = `<div class="my-summary">${m.name} 님 — 총 ${m.count}회${leaderTxt}</div>`;
+  m.items.forEach(it => {
+    html += `<div class="my-item">
+      <strong>${it.day} · ${it.meal}</strong> · ${it.place} ${it.isLeader ? '<span class="leader-tag" style="margin-left:4px;font-size:11px;">조장</span>' : ''}
+      <div style="font-size:12px;color:#475569;margin-top:4px;">${it.note}</div>
+    </div>`;
+  });
+  res.innerHTML = html;
+}
+
+function resetSearch() {
+  searchInput.value = '';
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  document.getElementById('myResult').className = 'my-result';
+}
+
+// Schedule filter
+function filterDay(day, btn) {
+  btn.parentElement.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.day-group').forEach(g => {
+    g.style.display = (day === 'all' || g.dataset.day === day) ? 'block' : 'none';
+  });
+}
+
+// Roster Time View
+const rosterTimeEl = document.getElementById('rosterTimeView');
+ROSTER.forEach(r => {
+  const namesHtml = r.members.map(n => r.leader === n ? `<span class="leader-tag">${n}</span>` : `<span>${n}</span>`).join('');
+  rosterTimeEl.innerHTML += `
+    <div class="roster-card">
+      <div class="roster-head">
+        <div class="roster-title">${r.day} · ${r.meal} <span style="font-weight:600;color:#475569;font-size:12.5px;">(${r.place})</span></div>
+        <div class="roster-count">${r.count}명</div>
+      </div>
+      <div class="roster-names">${namesHtml}</div>
+      <div class="roster-note">${r.note}</div>
+    </div>`;
+});
+
+// Roster Stats View
+const totalAssignments = ROSTER.reduce((s, r) => s + r.members.length, 0);
+const totalLeaderSlots = ROSTER.filter(r => r.leader).length;
+document.getElementById('statsSummary').innerHTML = `
+  <div class="stat-box"><div class="stat-num">${totalAssignments}</div><div class="stat-label">총 배정 횟수</div></div>
+  <div class="stat-box"><div class="stat-num">${totalLeaderSlots}</div><div class="stat-label">조장 배정</div></div>
+  <div class="stat-box"><div class="stat-num">${allMembers.length}</div><div class="stat-label">봉사 인원</div></div>
+`;
+const tbody = document.getElementById('statsTableBody');
+allMembers.forEach(m => {
+  const summary = m.items.map(i => `${i.day.split(' ')[0]} ${i.meal.split(' ')[0]}`).join(', ');
+  tbody.innerHTML += `<tr>
+    <td><strong>${m.name}</strong></td>
+    <td>${m.count}회</td>
+    <td>${m.leaderCount > 0 ? `<span class="leader-tag" style="font-size:11px;">${m.leaderCount}회</span>` : '-'}</td>
+    <td style="font-size:12px;color:#475569;">${summary}</td>
+  </tr>`;
+});
+
+function switchRosterView(view) {
+  document.getElementById('tabTime').classList.toggle('active', view === 'time');
+  document.getElementById('tabStats').classList.toggle('active', view === 'stats');
+  document.getElementById('rosterTimeView').style.display = view === 'time' ? 'block' : 'none';
+  document.getElementById('rosterStatsView').style.display = view === 'stats' ? 'block' : 'none';
+}
+
+// Checklist with localStorage
+const CHECK_ITEMS = [
+  '성경책 · 필기도구',
+  '세면도구 · 수건 · 개인 텀블러',
+  '따뜻한 겉옷 · 여벌 옷 · 양말',
+  '개인 상비약 · 보조배터리',
+  '배식봉사 위생용품 (앞치마·마스크·위생캡·장갑·팔토시)'
+];
+const savedChecks = JSON.parse(localStorage.getItem('eunhye_2027_checks') || '{}');
+const checkContainer = document.getElementById('checklistContainer');
+CHECK_ITEMS.forEach((label, idx) => {
+  const row = document.createElement('label');
+  row.className = 'check-item' + (savedChecks[idx] ? ' done' : '');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = !!savedChecks[idx];
+  cb.onchange = () => {
+    savedChecks[idx] = cb.checked;
+    row.classList.toggle('done', cb.checked);
+    localStorage.setItem('eunhye_2027_checks', JSON.stringify(savedChecks));
+  };
+  const sp = document.createElement('span');
+  sp.textContent = label;
+  row.appendChild(cb);
+  row.appendChild(sp);
+  checkContainer.appendChild(row);
+});
+</script>
+</body>
+</html>
